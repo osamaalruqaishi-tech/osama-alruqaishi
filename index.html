@@ -32,6 +32,7 @@ button,.btn{font:600 16px/1.3 Plex,Tahoma,sans-serif;cursor:pointer;min-height:4
 </style>
 <script id="photos" type="application/json">{"al-w":{"id":"u-al-w","x":50,"y":100},"al-g":{"id":"u-al-g","x":50,"y":25},"al-p":{"id":"u-al-p","x":50,"y":39},"w7":{"id":"u-w7","x":50,"y":50,"s":"u-w7-s"},"w5":{"id":"u-w5","x":50,"y":50,"s":"u-w5-s"},"w2":{"id":"u-w2","x":50,"y":20.7,"s":"u-w2-s"},"w6":{"id":"u-w6","x":50,"y":50,"s":"u-w6-s"},"g5":{"id":"u-g5","x":50,"y":50,"s":"u-g5-s"},"g4":{"id":"u-g4","x":50,"y":50,"s":"u-g4-s"},"hero":{"id":"u-hero","x":50,"y":7.5},"f1":{"x":50,"y":50,"del":1},"f2":{"x":50,"y":50,"del":1},"p3":{"x":50,"y":50,"del":1},"p2":{"x":50,"y":50,"del":1},"p6":{"x":50,"y":50,"del":1},"v1":{"x":50,"y":50,"del":1},"v2":{"x":50,"y":50,"del":1},"v3":{"x":50,"y":50,"del":1},"v4":{"x":50,"y":50,"del":1}}</script>
 <script id="busy" type="application/json">[]</script>
+<script id="api" type="text/plain"></script>
 <style id="phs"></style>
 <script>
 /* الصور المستبدلة محفوظة في #photos، والأيام المحجوزة (تواريخ فقط، بلا أسماء) في #busy. عند تعديل الموقع: انسخ محتواهما كما هو، وأبقِ page-source.txt مطابقاً لهذا الملف. */
@@ -182,7 +183,7 @@ dialog .bar{display:flex;gap:10px;align-items:center;padding:12px 18px 18px}dial
 </div>
 <div data-v="book">
 <style>
-.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}form{display:grid;gap:22px;margin-top:24px}#groom{display:grid;gap:22px}#groom[hidden],#pubf[hidden]{display:none}p.l{font-weight:600;margin-bottom:8px}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}form{display:grid;gap:22px;margin-top:24px}#groom{display:grid;gap:22px}#groom[hidden],#pubf[hidden],#who[hidden],#snd[hidden]{display:none}#who{display:grid;gap:22px}#snd{width:100%;min-height:56px;font-size:18px}#snd:disabled{opacity:.6;cursor:default}#snt:empty{display:none}#snt{font-weight:600;background:#fff;color:var(--ink);padding:14px 16px}#snt.er{color:var(--rum)}p.l{font-weight:600;margin-bottom:8px}
 .cal{border:1.5px solid #8e979d;padding:10px;max-width:460px}.cal .h{display:flex;align-items:center;justify-content:space-between;font:600 18px/1.4 Alexandria,Tahoma,sans-serif}.cal .h{gap:8px;margin-bottom:6px}.cal .h button{background:var(--blue);color:#fff;padding:8px 14px;gap:8px;min-height:44px;font-size:16px}.cal .h button:hover:enabled{background:var(--deep)}.cal .h button:disabled{background:var(--silver);color:#6b747a;cursor:default}.cal .h svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5}
 .typ{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;max-width:460px}.typ label{font-size:15px;color:var(--mute)}.typ input{margin-top:4px;color:var(--ink)}.tmsg{margin-top:8px;font-weight:600;color:var(--blue)}.tmsg:empty{display:none}.tmsg.er{color:var(--rum)}
 .cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal .g span{font-size:13px;color:var(--mute);padding:6px 0}
@@ -202,8 +203,9 @@ form input:not([type=radio]),textarea{font:17px/1.6 Plex,Tahoma,sans-serif;width
     <div><p class="l" id="cal-l">التاريخ</p><div class="cal" id="cal" role="group" aria-labelledby="cal-l"></div><input type="hidden" id="bk-date"><p class="nt" id="cal-n" hidden>الأيام المشطوبة محجوزة، ولا يُقبل فيها حجز آخر.</p>
     <p class="l" id="typ-l" style="margin-top:18px">أو اكتب التاريخ</p><div class="typ" role="group" aria-labelledby="typ-l"><label>اليوم<input id="bk-d" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="15"></label><label>الشهر<input id="bk-m" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1"></label><label>السنة<input id="bk-y" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2027"></label></div><p class="tmsg" id="typ-e" role="status"></p></div>
     <div><label class="l" for="bk-place">المكان</label><input id="bk-place" placeholder="مثال: قاعة في نزوى" autocomplete="off"></div>
+    <div id="who" hidden><div><label class="l" for="bk-name">اسمك</label><input id="bk-name" autocomplete="name" maxlength="80"></div><div><label class="l" for="bk-tel">رقم هاتفك</label><input id="bk-tel" type="tel" dir="ltr" autocomplete="tel" maxlength="20" style="text-align:right"><p class="nt">يصل اسمك ورقمك إلى أسامة وحده، لتأكيد الحجز.</p></div><input id="bk-web" tabindex="-1" autocomplete="off" aria-hidden="true" hidden></div>
     <div><label class="l" for="bk-note">تفاصيل أخرى</label><textarea id="bk-note" rows="3" placeholder="وقت البداية، عدد الأشخاص، صور أو فيديو"></textarea></div></form></div>
-  <div class="msg"><h3>رسالتك إلى أسامة</h3><p id="out" aria-live="polite"></p>
+  <div class="msg"><h3>رسالتك إلى أسامة</h3><p id="out" aria-live="polite"></p><button type="button" class="gold" id="snd" hidden>أرسل طلب الحجز</button><p id="snt" role="status"></p>
     <div class="go"><a class="btn gold" id="wa" target="_blank" rel="noopener" href="https://wa.me/96872543539">افتحها في واتساب</a><button class="line" id="cp" type="button">انسخ الرسالة</button></div><p id="ok" role="status"></p>
     <a class="tel" href="tel:+96872543539">+968 72543539</a></div>
 </div></section>
@@ -307,6 +309,17 @@ let text='';
 const upd=()=>{if(BZ.cur.has($('bk-date').value))$('bk-date').value='';CAL.draw();$('cal-n').hidden=!BZ.list().length;const t=document.querySelector('[name=t]:checked').value,d=$('bk-date').value,p=$('bk-place').value.trim(),n=$('bk-note').value.trim(),g=t==S[0][0],k=g&&document.querySelector('[name=k]:checked')?.value,u=k&&document.querySelector('[name=pub]:checked')?.value;$('groom').hidden=!g;$('pubf').hidden=!k;let L=['السلام عليكم أسامة،',`أرغب في حجز جلسة: ${t}`];if(k)L.push('الباقة: '+k);if(u)L.push('نشر الصور: '+u);
 if(d)L.push('التاريخ: '+long(d));
 if(p)L.push('المكان: '+p);if(n)L.push('تفاصيل: '+n);L.push(k?'هل الموعد متاح؟':'هل الموعد متاح؟ وكم التكلفة؟');text=L.join('\n');$('out').textContent=text;$('wa').href='https://wa.me/96872543539?text='+encodeURIComponent(text);$('ok').textContent=''};
+/* طلب الحجز إلى بريد أسامة: يعمل عندما يحتوي #api على رابط الخدمة (google/Code.gs) */
+const API=$('api').textContent.trim(),sent=(t,er)=>{$('snt').textContent=t;$('snt').classList.toggle('er',!!er)};
+if(/^https:\/\/script\.google\.com\//.test(API)){$('who').hidden=$('snd').hidden=false;$('wa').className='btn line';
+const sync=()=>fetch(API+'?a=busy').then(r=>r.json()).then(r=>{if(r.ok){BZ.cur=new Set([...BZ.saved,...r.busy]);upd()}});sync().catch(()=>{});
+$('snd').onclick=async()=>{const g=n=>document.querySelector(`[name=${n}]:checked`)?.value||'',type=g('t'),gr=type==S[0][0],q={type,pkg:gr?g('k'):'',pub:gr&&g('k')?g('pub'):'',date:$('bk-date').value,place:$('bk-place').value.trim(),note:$('bk-note').value.trim(),name:$('bk-name').value.trim(),tel:$('bk-tel').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),web:$('bk-web').value},no=(id,t)=>{sent(t,1);$(id).focus()};
+if(gr&&!q.pkg)return no('bk-gold','اختر الباقة أولاً.');if(q.pkg&&!q.pub)return no('bk-pub1','أجب عن سؤال نشر الصور.');if(!q.date)return no('bk-d','اختر التاريخ أو اكتبه.');if(!q.name)return no('bk-name','اكتب اسمك.');if(q.tel.replace(/\D/g,'').length<8)return no('bk-tel','اكتب رقم هاتف صحيحاً.');
+$('snd').disabled=true;sent('جارٍ الإرسال…');let r;try{r=await(await fetch(API,{method:'POST',body:JSON.stringify(q)})).json()}catch{r={}}
+if(r.ok){$('snd').textContent='أُرسل الطلب';return sent('وصل طلبك إلى أسامة. لا يُعد الحجز مؤكداً حتى يوافق ويراسلك على رقمك.')}
+$('snd').disabled=false;if(r.error=='busy'){BZ.cur.add(q.date);upd()}
+sent({busy:'حُجز هذا اليوم قبل قليل. اختر يوماً آخر.',past:'هذا التاريخ مضى. اختر تاريخاً قادماً.',bad:'راجع الاسم والهاتف والتاريخ.'}[r.error]||'لم نتأكد من وصول الطلب. أرسل رسالتك في واتساب.',1)};
+$('f').addEventListener('input',()=>{if($('snd').textContent!='أرسل طلب الحجز'){$('snd').textContent='أرسل طلب الحجز';$('snd').disabled=false}sent('')})}
 $('f').oninput=$('f').onchange=upd;$('f').onsubmit=e=>e.preventDefault();upd();
 PH.book=k=>{$('bk-t0').checked=true;if(B.some(b=>b[0]==k))$('bk-'+k).checked=true;upd()};if(PH.want)PH.book(PH.want);
 $('svc').onclick=e=>{const a=e.target.closest('[data-s]');if(a){$('bk-t'+a.dataset.s).checked=true;upd()}};
